@@ -1,4 +1,11 @@
 # Job uniqueness for ActiveJob
+
+> **Fork mantido para o Checkbits.** Use a branch `checkbits` (a `main` espelha o upstream).
+>
+> O que muda sobre a 0.4.0: aceita ActiveJob 8.1 e troca `ActiveSupport::Configurable`, removido no
+> Rails 8.2, por accessors ([veeqo/activejob-uniqueness#97](https://github.com/veeqo/activejob-uniqueness/pull/97)).
+>
+> **Quando abandonar:** assim que o upstream publicar uma versão com esse PR ou equivalente.
 [![Build Status](https://github.com/veeqo/activejob-uniqueness/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/veeqo/activejob-uniqueness/actions/workflows/main.yml) [![Gem Version](https://badge.fury.io/rb/activejob-uniqueness.svg)](https://badge.fury.io/rb/activejob-uniqueness)
 
 The gem allows to protect job uniqueness with next strategies:

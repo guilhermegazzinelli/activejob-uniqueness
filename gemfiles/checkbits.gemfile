@@ -1,0 +1,9 @@
+# Same versions Checkbits runs: bundle exec rspec with BUNDLE_GEMFILE=gemfiles/checkbits.gemfile
+
+source 'https://rubygems.org'
+
+gem 'activejob', '~> 8.1.0'
+gem 'railties', '~> 8.1.0'
+gem 'sidekiq', '~> 7.3.0'
+
+gemspec path: '../'

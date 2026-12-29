@@ -10,6 +10,15 @@ rescue LoadError
   require 'active_job/uniqueness'
 else
   require 'active_job/uniqueness/sidekiq_patch'
+
+  # Sidekiq 7.3+ ships its own ActiveJob adapter and loads it from the Railtie, which does not run
+  # here. Rails 8.1 dropped the bundled one, so the wrapper has to be defined by hand.
+  begin
+    require 'sidekiq/rails'
+    require 'active_job/queue_adapters/sidekiq_adapter' if defined?(Sidekiq::ActiveJob::Wrapper)
+  rescue LoadError
+    nil # older Sidekiq/ActiveJob: the adapter comes with ActiveJob
+  end
 end
 
 Dir['./spec/support/**/*.rb'].sort.each { |f| require f }
